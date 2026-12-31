@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Letter For Buddy — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="state-closed">
+  <!-- Ambient paper overlays & textures -->
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="paper-vignette" aria-hidden="true"></div>
+
+  <!-- Decorative background botanical branches, stars, doodles -->
+  <div class="decor-layer" aria-hidden="true">
+    <!-- Top-left delicate white botanical branch -->
+    <svg class="botanical botanical-tl" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-8 18C42 36 86 72 132 114C160 140 188 158 216 172" stroke="rgba(255,248,238,0.62)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M44 39C48 16 62 2 84 -6" stroke="rgba(255,248,238,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M84 72C112 58 144 58 168 68" stroke="rgba(255,248,238,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M126 108C118 134 120 162 134 184" stroke="rgba(255,248,238,0.48)" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Leaves -->
+      <path d="M38 35C22 30 14 16 20 8C34 10 42 22 38 35Z" fill="rgba(255,248,238,0.42)"/>
+      <path d="M58 22C54 6 62 -4 72 -4C76 10 68 20 58 22Z" fill="rgba(255,248,238,0.38)"/>
+      <path d="M74 63C68 44 74 28 88 26C92 42 86 58 74 63Z" fill="rgba(255,248,238,0.45)"/>
+      <path d="M106 63C118 46 138 42 150 48C142 62 124 68 106 63Z" fill="rgba(255,248,238,0.4)"/>
+      <path d="M148 64C162 56 178 60 186 70C172 78 156 76 148 64Z" fill="rgba(255,248,238,0.34)"/>
+      <path d="M98 86C78 88 64 98 60 112C76 116 94 104 98 86Z" fill="rgba(255,248,238,0.4)"/>
+      <path d="M123 128C106 138 100 156 104 168C118 164 128 148 123 128Z" fill="rgba(255,248,238,0.38)"/>
+      <path d="M158 134C164 114 176 102 192 102C192 120 178 134 158 134Z" fill="rgba(255,248,238,0.4)"/>
+      <path d="M188 156C198 140 214 134 226 140C218 154 204 162 188 156Z" fill="rgba(255,248,238,0.34)"/>
+      <!-- Tiny white blossoms -->
+      <circle cx="84" cy="18" r="3" fill="rgba(255,248,238,0.68)"/>
+      <circle cx="168" cy="68" r="2.8" fill="rgba(255,248,238,0.64)"/>
+      <circle cx="216" cy="172" r="3.2" fill="rgba(255,248,238,0.62)"/>
+      <circle cx="134" cy="184" r="2.5" fill="rgba(255,248,238,0.58)"/>
+    </svg>
+
+    <!-- Bottom-left delicate white botanical branch -->
+    <svg class="botanical botanical-bl" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 176C42 152 94 122 142 82C168 60 192 38 210 16" stroke="rgba(255,248,238,0.55)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M62 142C72 118 88 102 112 94" stroke="rgba(255,248,238,0.44)" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M112 106C140 108 166 102 190 90" stroke="rgba(255,248,238,0.42)" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M40 156C34 134 40 118 54 114C58 132 54 148 40 156Z" fill="rgba(255,248,238,0.38)"/>
+      <path d="M88 106C92 86 106 74 120 74C118 90 106 102 88 106Z" fill="rgba(255,248,238,0.38)"/>
+      <path d="M134 86C134 66 146 52 160 50C160 66 150 82 134 86Z" fill="rgba(255,248,238,0.4)"/>
+      <path d="M150 104C166 108 182 104 192 94C180 86 164 90 150 104Z" fill="rgba(255,248,238,0.34)"/>
+      <path d="M174 52C184 36 198 28 212 30C206 46 190 54 174 52Z" fill="rgba(255,248,238,0.36)"/>
+      <circle cx="210" cy="16" r="2.8" fill="rgba(255,248,238,0.6)"/>
+      <circle cx="190" cy="90" r="2.4" fill="rgba(255,248,238,0.52)"/>
+    </svg>
+
+    <!-- Top-right delicate white botanical branch -->
+    <svg class="botanical botanical-tr" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M250 22C198 44 150 76 104 114C78 136 52 152 28 164" stroke="rgba(255,248,238,0.56)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M178 60C156 50 130 48 106 54" stroke="rgba(255,248,238,0.42)" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M126 96C136 120 138 148 128 170" stroke="rgba(255,248,238,0.4)" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M196 48C204 28 198 12 184 8C178 24 182 40 196 48Z" fill="rgba(255,248,238,0.38)"/>
+      <path d="M148 52C136 36 118 32 104 38C112 52 130 58 148 52Z" fill="rgba(255,248,238,0.36)"/>
+      <path d="M150 78C158 58 148 40 134 38C130 56 136 72 150 78Z" fill="rgba(255,248,238,0.32)"/>
+      <path d="M100 116C84 106 66 106 54 116C66 128 84 128 100 116Z" fill="rgba(255,248,238,0.36)"/>
+      <path d="M132 132C146 138 156 154 152 168C138 164 128 148 132 132Z" fill="rgba(255,248,238,0.34)"/>
+      <circle cx="106" cy="54" r="2.6" fill="rgba(255,248,238,0.6)"/>
+      <circle cx="28" cy="164" r="3" fill="rgba(255,248,238,0.6)"/>
+      <circle cx="128" cy="170" r="2.5" fill="rgba(255,248,238,0.52)"/>
+    </svg>
+
+    <!-- Bottom-right white baby's-breath / sprig accent -->
+    <svg class="botanical botanical-br" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M188 134C144 116 104 92 68 62" stroke="rgba(255,248,238,0.48)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M126 104C120 78 108 56 90 42" stroke="rgba(255,248,238,0.4)" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="68" cy="62" r="3" fill="rgba(255,248,238,0.62)"/>
+      <circle cx="90" cy="42" r="2.8" fill="rgba(255,248,238,0.58)"/>
+      <circle cx="80" cy="52" r="2" fill="rgba(255,248,238,0.46)"/>
+      <circle cx="102" cy="68" r="2.2" fill="rgba(255,248,238,0.5)"/>
+      <circle cx="114" cy="46" r="2" fill="rgba(255,248,238,0.44)"/>
+    </svg>
+
+    <!-- Vintage twinkling stars & hand-drawn doodles -->
+    <div id="stars-layer" class="stars-layer"></div>
+    <div id="petals-layer" class="petals-layer"></div>
+
+    <!-- Subtle hand-drawn swirl doodles -->
+    <svg class="doodle doodle-1" viewBox="0 0 70 40" fill="none">
+      <path d="M4 28C16 10 34 10 36 22C38 30 28 32 26 24C24 14 44 6 64 16" stroke="rgba(255,240,217,0.46)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 3"/>
+    </svg>
+    <svg class="doodle doodle-2" viewBox="0 0 60 54" fill="none">
+      <path d="M30 46C30 46 8 33 8 18C8 10 14 6 21 6C26 6 29 9 30 13C31 9 34 6 39 6C46 6 52 10 52 18C52 33 30 46 30 46Z" stroke="rgba(255,240,217,0.45)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle doodle-3" viewBox="0 0 58 26" fill="none">
+      <path d="M4 16C18 6 38 6 54 14" stroke="rgba(255,240,217,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M12 22C24 15 38 15 48 20" stroke="rgba(255,240,217,0.34)" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Minimal top heading -->
+  <header class="top-heading">
+    <h1 class="heading-text">Yeh sirf ek letter hai... open karo <span class="heading-emoji" aria-hidden="true">💌</span></h1>
+    <div class="heading-ornament" aria-hidden="true">
+      <svg class="heading-bow-svg" viewBox="0 0 120 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 17H40" stroke="rgba(255,240,217,0.52)" stroke-width="1" stroke-linecap="round"/>
+        <path d="M80 17H112" stroke="rgba(255,240,217,0.52)" stroke-width="1" stroke-linecap="round"/>
+        <!-- Tiny vintage bow -->
+        <path d="M60 15C55 8 46 8 46 14C46 19 54 18 60 15Z" fill="rgba(255,240,217,0.72)" stroke="rgba(130,23,45,0.45)" stroke-width="0.9"/>
+        <path d="M60 15C65 8 74 8 74 14C74 19 66 18 60 15Z" fill="rgba(255,240,217,0.72)" stroke="rgba(130,23,45,0.45)" stroke-width="0.9"/>
+        <path d="M58 17L53 26M62 17L67 26" stroke="rgba(255,240,217,0.72)" stroke-width="1.25" stroke-linecap="round"/>
+        <circle cx="60" cy="15" r="2.2" fill="#D98D9C" stroke="rgba(130,23,45,0.45)" stroke-width="0.6"/>
+        <!-- Tiny heart below bow -->
+        <path d="M60 31.5C60 31.5 55.2 28.4 55.2 25.1C55.2 23.4 56.5 22.2 58 22.2C59 22.2 59.7 22.8 60 23.5C60.3 22.8 61 22.2 62 22.2C63.5 22.2 64.8 23.4 64.8 25.1C64.8 28.4 60 31.5 60 31.5Z" fill="#D98D9C" fill-opacity="0.92"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Main full-screen vintage stationery composition -->
+  <main class="desk-scene">
+    <!-- LEFT SIDE: Four interactive vintage motivational flip cards -->
+    <section class="quotes-column flip-cards-column" aria-label="Motivational flip cards">
+      <!-- CARD 1 -->
+      <article
+        class="flip-card flip-card-1 flip-theme-cream"
+        tabindex="0"
+        role="button"
+        aria-label="Flip card: Remember Your Worth"
+        aria-pressed="false"
+      >
+        <span class="washi-tape flip-tape washi-1" aria-hidden="true"></span>
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front">
+            <div class="flip-border">
+              <span class="flip-num" aria-hidden="true">01</span>
+              <h2 class="flip-title">REMEMBER<br />YOUR WORTH</h2>
+              <svg class="flip-botanical" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+                <path d="M6 12C20 10 44 10 58 12" stroke="#87966A" stroke-opacity="0.72" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M24 11C21 6 24 2 28 4C29 7 27 10 24 11Z" fill="#87966A" fill-opacity="0.46"/>
+                <path d="M40 11C43 6 40 2 36 4C35 7 37 10 40 11Z" fill="#87966A" fill-opacity="0.46"/>
+                <circle cx="32" cy="10" r="2.1" fill="#D98D9C" fill-opacity="0.82"/>
+              </svg>
+              <span class="flip-hint" aria-hidden="true">hover / tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-card-face flip-card-back flip-back-blue">
+            <div class="flip-border">
+              <p class="flip-message">Never forget that you deserve the same love, patience and kindness that you freely give to others.</p>
+              <span class="flip-heart" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article
+        class="flip-card flip-card-2 flip-theme-blue"
+        tabindex="0"
+        role="button"
+        aria-label="Flip card: Keep Rising"
+        aria-pressed="false"
+      >
+        <span class="washi-tape flip-tape washi-2 washi-pink" aria-hidden="true"></span>
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front">
+            <div class="flip-border">
+              <span class="flip-num" aria-hidden="true">02</span>
+              <h2 class="flip-title">KEEP<br />RISING</h2>
+              <svg class="flip-botanical" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+                <path d="M10 13C24 8 40 8 54 13" stroke="#82172D" stroke-opacity="0.46" stroke-width="1.05" stroke-linecap="round"/>
+                <path d="M32 3L33.4 7.6L38 9L33.4 10.4L32 15L30.6 10.4L26 9L30.6 7.6L32 3Z" fill="#FFF0D9" fill-opacity="0.9"/>
+              </svg>
+              <span class="flip-hint" aria-hidden="true">hover / tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-card-face flip-card-back flip-back-cream">
+            <div class="flip-border">
+              <p class="flip-message">Failure isn't the end of your story. It's another opportunity to learn, rebuild and come back stronger.</p>
+              <span class="flip-heart" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article
+        class="flip-card flip-card-3 flip-theme-cream"
+        tabindex="0"
+        role="button"
+        aria-label="Flip card: Breathe. Trust. Let Go."
+        aria-pressed="false"
+      >
+        <span class="washi-tape flip-tape washi-3 washi-sage" aria-hidden="true"></span>
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front">
+            <div class="flip-border">
+              <span class="flip-num" aria-hidden="true">03</span>
+              <h2 class="flip-title">BREATHE.<br />TRUST. LET GO.</h2>
+              <svg class="flip-botanical" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+                <path d="M8 14C20 6 44 6 56 14" stroke="#87966A" stroke-opacity="0.68" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="20" cy="9" r="1.8" fill="#D98D9C" fill-opacity="0.72"/>
+                <circle cx="32" cy="7" r="2.2" fill="#87966A" fill-opacity="0.6"/>
+                <circle cx="44" cy="9" r="1.8" fill="#D98D9C" fill-opacity="0.72"/>
+              </svg>
+              <span class="flip-hint" aria-hidden="true">hover / tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-card-face flip-card-back flip-back-blue">
+            <div class="flip-border">
+              <p class="flip-message">Not everything needs an answer today. Give yourself permission to rest and let life unfold one step at a time.</p>
+              <span class="flip-heart" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article
+        class="flip-card flip-card-4 flip-theme-blue"
+        tabindex="0"
+        role="button"
+        aria-label="Flip card: You Will Get Through This"
+        aria-pressed="false"
+      >
+        <span class="washi-tape flip-tape washi-4" aria-hidden="true"></span>
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front">
+            <div class="flip-border">
+              <span class="flip-num" aria-hidden="true">04</span>
+              <h2 class="flip-title">YOU WILL GET<br />THROUGH THIS</h2>
+              <svg class="flip-botanical" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+                <path d="M12 11H52" stroke="#82172D" stroke-opacity="0.38" stroke-width="0.95" stroke-dasharray="2 3"/>
+                <path d="M22 11C26 6 32 4 38 6C35 11 29 13 22 11Z" fill="#87966A" fill-opacity="0.5"/>
+                <circle cx="43" cy="11" r="2.2" fill="#D98D9C" fill-opacity="0.82"/>
+              </svg>
+              <span class="flip-hint" aria-hidden="true">hover / tap to flip</span>
+            </div>
+          </div>
+          <div class="flip-card-face flip-card-back flip-back-cream">
+            <div class="flip-border">
+              <p class="flip-message">Some days are harder than others, but a difficult chapter doesn't define your whole life. Take your time. Small steps still count.</p>
+              <span class="flip-heart" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CENTRE: Deep burgundy vintage envelope -->
+    <section class="envelope-stage" aria-label="Friendship letter envelope">
+      <div
+        id="envelope-wrapper"
+        class="envelope-wrapper"
+        role="button"
+        tabindex="0"
+        aria-label="Open your friendship letter"
+        aria-expanded="false"
+      >
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope-3d">
+          <!-- Back wall & inner vintage lining -->
+          <div class="env-back">
+            <div class="env-inner-liner" aria-hidden="true"></div>
+          </div>
+
+          <!-- Sliding lace-edged letter preview peeking from inside envelope -->
+          <div class="letter-peek" id="letter-peek" aria-hidden="true">
+            <div class="letter-peek-inner">
+              <div class="peek-lace-edge"></div>
+              <div class="peek-content">
+                <span class="peek-salutation">Dear Buddy Abhishek,</span>
+                <div class="peek-lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span class="short"></span>
+                </div>
+                <svg class="peek-sprig" viewBox="0 0 60 20" fill="none">
+                  <path d="M4 10C18 10 38 10 56 10" stroke="#87966A" stroke-opacity="0.45" stroke-width="0.9"/>
+                  <circle cx="30" cy="10" r="2.2" fill="#D98D9C" fill-opacity="0.65"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Envelope front pocket flaps (left, right, bottom) -->
+          <div class="env-pocket" aria-hidden="true">
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+            <div class="env-crease-lines"></div>
+          </div>
+
+          <!-- Upper 3D triangular flap -->
+          <div class="env-flap-top" aria-hidden="true">
+            <div class="env-flap-top-face env-flap-front">
+              <svg class="flap-shape" viewBox="0 0 500 220" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(165,42,66,0.22)"/>
+                    <stop offset="55%" stop-color="rgba(130,23,45,0.08)"/>
+                    <stop offset="100%" stop-color="rgba(60,8,18,0.28)"/>
+                  </linearGradient>
+                  <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="rgba(34,4,12,0.42)"/>
+                  </filter>
+                </defs>
+                <path d="M0,0 L500,0 L264,198 Q250,210 236,198 Z" fill="url(#flapGrad)" filter="url(#flapShadow)"/>
+              </svg>
+              <div class="flap-triangle-texture"></div>
+              <div class="flap-gold-stitch"></div>
+            </div>
+            <div class="env-flap-top-face env-flap-inside">
+              <div class="flap-inside-texture"></div>
+              <div class="flap-inside-border"></div>
+            </div>
+          </div>
+
+          <!-- Circular burgundy wax seal with embossed heart -->
+          <div class="wax-seal-holder" id="wax-seal" aria-hidden="true">
+            <svg class="wax-seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="waxOuterGrad" cx="34%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#B02C46"/>
+                  <stop offset="38%" stop-color="#8A1830"/>
+                  <stop offset="78%" stop-color="#620D20"/>
+                  <stop offset="100%" stop-color="#430714"/>
+                </radialGradient>
+                <radialGradient id="waxInnerGrad" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#9A203A"/>
+                  <stop offset="68%" stop-color="#6E1124"/>
+                  <stop offset="100%" stop-color="#4B0917"/>
+                </radialGradient>
+                <linearGradient id="waxRimHighlight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,212,218,0.42)"/>
+                  <stop offset="45%" stop-color="rgba(255,190,200,0.08)"/>
+                  <stop offset="100%" stop-color="rgba(40,4,12,0.55)"/>
+                </linearGradient>
+                <filter id="sealDropShadow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="rgba(26,4,10,0.58)"/>
+                </filter>
+              </defs>
+              <!-- Organic melted wax silhouette -->
+              <path
+                d="M60 8
+                   C73 7, 83 13, 92 20
+                   C103 28, 111 40, 112 56
+                   C113 70, 108 82, 100 92
+                   C91 103, 77 111, 61 112
+                   C46 113, 32 108, 22 97
+                   C12 87, 7 73, 9 57
+                   C10 41, 16 28, 28 19
+                   C38 11, 48 9, 60 8 Z"
+                fill="url(#waxOuterGrad)"
+                filter="url(#sealDropShadow)"
+              />
+              <!-- Subtle outer wax highlight -->
+              <path
+                d="M27 28 C38 16, 56 12, 74 17 C60 15, 42 20, 31 32 C22 41, 17 52, 18 65 C15 51, 19 37, 27 28 Z"
+                fill="rgba(255,210,218,0.16)"
+              />
+              <!-- Raised pressed ring -->
+              <circle cx="60" cy="60" r="39" fill="none" stroke="url(#waxRimHighlight)" stroke-width="5.2"/>
+              <circle cx="60" cy="60" r="36" fill="url(#waxInnerGrad)" stroke="rgba(42,6,14,0.58)" stroke-width="1.6"/>
+              <!-- Fine dotted inner stamp ring -->
+              <circle cx="60" cy="60" r="31.5" fill="none" stroke="rgba(255,214,220,0.18)" stroke-width="0.9" stroke-dasharray="1.5 3.5"/>
+              <!-- Embossed heart shadow (debossed depth) -->
+              <path
+                d="M60 80.5 C60 80.5 41.5 68.5 41.5 54.5 C41.5 46.8 47.4 41.5 54 41.5 C57.8 41.5 60 44.2 60 47.6 C60 44.2 62.2 41.5 66 41.5 C72.6 41.5 78.5 46.8 78.5 54.5 C78.5 68.5 60 80.5 60 80.5 Z"
+                fill="rgba(38,4,12,0.6)"
+                transform="translate(1.2, 1.8)"
+              />
+              <!-- Embossed heart highlight -->
+              <path
+                d="M60 80.5 C60 80.5 41.5 68.5 41.5 54.5 C41.5 46.8 47.4 41.5 54 41.5 C57.8 41.5 60 44.2 60 47.6 C60 44.2 62.2 41.5 66 41.5 C72.6 41.5 78.5 46.8 78.5 54.5 C78.5 68.5 60 80.5 60 80.5 Z"
+                fill="rgba(255,216,222,0.28)"
+                transform="translate(-0.8, -0.9)"
+              />
+              <!-- Embossed heart body -->
+              <path
+                d="M60 79.5 C60 79.5 42.5 68 42.5 54.5 C42.5 47.2 48 42.5 54.2 42.5 C57.8 42.5 59.8 45.2 60 48.2 C60.2 45.2 62.2 42.5 65.8 42.5 C72 42.5 77.5 47.2 77.5 54.5 C77.5 68 60 79.5 60 79.5 Z"
+                fill="#8B1830"
+                stroke="rgba(50,7,17,0.48)"
+                stroke-width="0.9"
+              />
+              <!-- Subtle heart sheen -->
+              <path
+                d="M49 48.5 C46.5 50.5 46 54 47 57.5"
+                fill="none"
+                stroke="rgba(255,224,230,0.34)"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle click instruction underneath -->
+      <p id="envelope-hint" class="envelope-hint">Click the envelope to open your letter</p>
+    </section>
+
+    <!-- RIGHT SIDE: Pink tulips bouquet with handwritten friendship tag -->
+    <aside class="bouquet-column" aria-hidden="true">
+      <div class="bouquet-wrap">
+        <img
+          src="assets/tulip-bouquet.png"
+          alt="Bouquet of soft pink tulips wrapped in cream paper with a beige ribbon and white baby's breath"
+          class="tulip-bouquet-img"
+        />
+        <!-- Delicate lace ribbon accent over the bouquet tie -->
+        <svg class="bouquet-lace-bow" viewBox="0 0 120 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 20C44 4 16 6 18 20C20 32 45 27 60 20Z" fill="rgba(255,250,242,0.52)" stroke="rgba(255,244,230,0.88)" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+          <path d="M60 20C76 4 104 6 102 20C100 32 75 27 60 20Z" fill="rgba(255,250,242,0.52)" stroke="rgba(255,244,230,0.88)" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+          <circle cx="60" cy="20" r="4" fill="rgba(255,245,232,0.88)" stroke="rgba(202,178,148,0.65)" stroke-width="0.8"/>
+        </svg>
+        <!-- Handwritten vintage friendship tag -->
+        <div class="friendship-tag">
+          <span class="tag-string" aria-hidden="true"></span>
+          <span class="tag-hole" aria-hidden="true"></span>
+          <span class="tag-text">With Friendship <span class="tag-heart">♡</span></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Subtle scrapbook page-turn scroll cue -->
+  <div class="scroll-cue-wrap">
+    <a href="#reminders-section" class="scroll-cue-link" aria-label="Scroll down to A Few Little Reminders for You">
+      <span>Scroll down for a few little reminders</span>
+      <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <!-- =================================================================
+       SECOND SCRAPBOOK PAGE: A Few Little Reminders for You ♡
+       Six interactive Uiverse.io flip cards (joe-watson-sbf/little-goat-24)
+       ================================================================= -->
+  <section id="reminders-section" class="reminders-section" aria-labelledby="reminders-heading">
+    <!-- Decorative scrapbook divider -->
+    <div class="reminders-divider" aria-hidden="true">
+      <span class="rem-div-line"></span>
+      <svg class="rem-div-sprig" viewBox="0 0 84 26" fill="none">
+        <path d="M6 14C24 12 60 12 78 14" stroke="rgba(255,240,217,0.55)" stroke-width="1" stroke-linecap="round"/>
+        <path d="M32 13C28 6 33 2 38 6C39 9 36 12 32 13Z" fill="rgba(255,240,217,0.5)"/>
+        <path d="M52 13C56 6 51 2 46 6C45 9 48 12 52 13Z" fill="rgba(255,240,217,0.5)"/>
+        <circle cx="42" cy="13" r="3" fill="#D98D9C" fill-opacity="0.88"/>
+      </svg>
+      <span class="rem-div-line"></span>
+    </div>
+
+    <div class="reminders-header rem-reveal">
+      <h2 id="reminders-heading" class="reminders-heading">A Few Little Reminders for You <span class="rem-heading-heart" aria-hidden="true">♡</span></h2>
+      <p class="reminders-subheading">Things I hope you never forget, Buddy.</p>
+      <p class="reminders-note">Read these whenever life gets a little difficult.</p>
+    </div>
+
+    <!-- Subtle botanical sprig flanking the card grid -->
+    <svg class="rem-botanical rem-bot-left" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+      <path d="M10 172C26 126 48 76 92 18" stroke="rgba(255,248,238,0.34)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M36 116C20 104 16 88 26 80C36 88 40 104 36 116Z" fill="rgba(255,248,238,0.24)"/>
+      <path d="M56 76C72 72 86 78 92 88C78 94 64 88 56 76Z" fill="rgba(255,248,238,0.22)"/>
+      <circle cx="92" cy="18" r="3" fill="rgba(255,248,238,0.45)"/>
+      <circle cx="78" cy="40" r="2.2" fill="#D98D9C" fill-opacity="0.48"/>
+    </svg>
+    <svg class="rem-botanical rem-bot-right" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+      <path d="M110 172C94 126 72 76 28 18" stroke="rgba(255,248,238,0.34)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M84 116C100 104 104 88 94 80C84 88 80 104 84 116Z" fill="rgba(255,248,238,0.24)"/>
+      <path d="M64 76C48 72 34 78 28 88C42 94 56 88 64 76Z" fill="rgba(255,248,238,0.22)"/>
+      <circle cx="28" cy="18" r="3" fill="rgba(255,248,238,0.45)"/>
+      <circle cx="42" cy="40" r="2.2" fill="#D98D9C" fill-opacity="0.48"/>
+    </svg>
+
+    <!-- 3x2 grid of six interactive Uiverse-adapted vintage flip cards -->
+    <div class="rem-grid">
+      <!-- CARD 1 -->
+      <article class="rem-flip-card rem-reveal" tabindex="0" role="button" aria-label="Discipline Over Motivation: Discipline Builds You" aria-pressed="false">
+        <span class="rem-washi rem-washi-purple" aria-hidden="true"></span>
+        <div class="rem-flip-card-inner">
+          <div class="rem-flip-card-front">
+            <div class="rem-card-frame">
+              <span class="rem-category">DISCIPLINE OVER MOTIVATION</span>
+              <h3 class="rem-title">DISCIPLINE<br />BUILDS YOU</h3>
+              <svg class="rem-sprig" viewBox="0 0 72 20" fill="none" aria-hidden="true">
+                <path d="M8 12C26 10 46 10 64 12" stroke="#87966A" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M27 11C23 5 27 2 31 5C32 8 30 10 27 11Z" fill="#87966A" fill-opacity="0.48"/>
+                <path d="M45 11C49 5 45 2 41 5C40 8 42 10 45 11Z" fill="#87966A" fill-opacity="0.48"/>
+                <circle cx="36" cy="10" r="2.4" fill="#D98D9C" fill-opacity="0.82"/>
+              </svg>
+              <span class="rem-cue" aria-hidden="true">Hover or tap to read</span>
+            </div>
+          </div>
+          <div class="rem-flip-card-back">
+            <div class="rem-card-frame rem-card-frame-back">
+              <span class="rem-back-label">DISCIPLINE OVER MOTIVATION</span>
+              <p class="rem-quote">"Don't wait until you feel motivated. Build habits that carry you even on difficult days. Small consistent efforts will take you further than temporary motivation."</p>
+              <span class="rem-back-mark" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="rem-flip-card rem-reveal" tabindex="0" role="button" aria-label="Never Give Up: Keep Moving Forward" aria-pressed="false">
+        <span class="rem-washi rem-washi-pink" aria-hidden="true"></span>
+        <div class="rem-flip-card-inner">
+          <div class="rem-flip-card-front rem-front-tint">
+            <div class="rem-card-frame">
+              <span class="rem-category">NEVER GIVE UP</span>
+              <h3 class="rem-title">KEEP MOVING<br />FORWARD</h3>
+              <svg class="rem-sprig" viewBox="0 0 72 20" fill="none" aria-hidden="true">
+                <path d="M12 12H60" stroke="#82172D" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 3"/>
+                <path d="M36 3L37.6 8.2L42.8 9.8L37.6 11.4L36 16.6L34.4 11.4L29.2 9.8L34.4 8.2L36 3Z" fill="#D98D9C" fill-opacity="0.78"/>
+              </svg>
+              <span class="rem-cue" aria-hidden="true">Hover or tap to read</span>
+            </div>
+          </div>
+          <div class="rem-flip-card-back rem-back-cream">
+            <div class="rem-card-frame rem-card-frame-back">
+              <span class="rem-back-label">NEVER GIVE UP</span>
+              <p class="rem-quote">"Your progress doesn't have to be fast. Just make sure you never stop moving forward. Every setback is a chance to learn something new."</p>
+              <span class="rem-back-mark" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="rem-flip-card rem-reveal" tabindex="0" role="button" aria-label="Self Love: Remember Your Worth" aria-pressed="false">
+        <span class="rem-washi rem-washi-sage" aria-hidden="true"></span>
+        <div class="rem-flip-card-inner">
+          <div class="rem-flip-card-front">
+            <div class="rem-card-frame">
+              <span class="rem-category">SELF LOVE</span>
+              <h3 class="rem-title">REMEMBER<br />YOUR WORTH</h3>
+              <svg class="rem-sprig" viewBox="0 0 72 20" fill="none" aria-hidden="true">
+                <path d="M10 13C24 6 48 6 62 13" stroke="#87966A" stroke-opacity="0.68" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="24" cy="9" r="2" fill="#D98D9C" fill-opacity="0.76"/>
+                <circle cx="36" cy="7" r="2.4" fill="#87966A" fill-opacity="0.62"/>
+                <circle cx="48" cy="9" r="2" fill="#D98D9C" fill-opacity="0.76"/>
+              </svg>
+              <span class="rem-cue" aria-hidden="true">Hover or tap to read</span>
+            </div>
+          </div>
+          <div class="rem-flip-card-back">
+            <div class="rem-card-frame rem-card-frame-back">
+              <span class="rem-back-label">SELF LOVE</span>
+              <p class="rem-quote">"Don't become so busy proving your worth to others that you forget your own value. Treat yourself with the kindness you give to everyone else."</p>
+              <span class="rem-back-mark" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="rem-flip-card rem-reveal" tabindex="0" role="button" aria-label="Self Respect: Never Lose Yourself" aria-pressed="false">
+        <span class="rem-washi rem-washi-blue" aria-hidden="true"></span>
+        <div class="rem-flip-card-inner">
+          <div class="rem-flip-card-front rem-front-tint">
+            <div class="rem-card-frame">
+              <span class="rem-category">SELF RESPECT</span>
+              <h3 class="rem-title">NEVER LOSE<br />YOURSELF</h3>
+              <svg class="rem-sprig" viewBox="0 0 72 20" fill="none" aria-hidden="true">
+                <path d="M14 11C28 11 44 11 58 11" stroke="#87966A" stroke-opacity="0.66" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M36 5C39 8 40 12 36 16C32 12 33 8 36 5Z" fill="#87966A" fill-opacity="0.52"/>
+                <circle cx="24" cy="11" r="1.8" fill="#82172D" fill-opacity="0.46"/>
+                <circle cx="48" cy="11" r="1.8" fill="#82172D" fill-opacity="0.46"/>
+              </svg>
+              <span class="rem-cue" aria-hidden="true">Hover or tap to read</span>
+            </div>
+          </div>
+          <div class="rem-flip-card-back rem-back-cream">
+            <div class="rem-card-frame rem-card-frame-back">
+              <span class="rem-back-label">SELF RESPECT</span>
+              <p class="rem-quote">"Be kind to everyone, but never compromise your self-respect just to keep someone around. The right people won't make you feel small."</p>
+              <span class="rem-back-mark" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="rem-flip-card rem-reveal" tabindex="0" role="button" aria-label="Mindset and Overthinking: Protect Your Peace" aria-pressed="false">
+        <span class="rem-washi rem-washi-pink" aria-hidden="true"></span>
+        <div class="rem-flip-card-inner">
+          <div class="rem-flip-card-front">
+            <div class="rem-card-frame">
+              <span class="rem-category">MINDSET &amp; OVERTHINKING</span>
+              <h3 class="rem-title">PROTECT<br />YOUR PEACE</h3>
+              <svg class="rem-sprig" viewBox="0 0 72 20" fill="none" aria-hidden="true">
+                <path d="M12 12C22 7 32 14 42 9C50 5 56 10 62 8" stroke="#87966A" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="36" cy="10" r="2.2" fill="#D98D9C" fill-opacity="0.72"/>
+              </svg>
+              <span class="rem-cue" aria-hidden="true">Hover or tap to read</span>
+            </div>
+          </div>
+          <div class="rem-flip-card-back">
+            <div class="rem-card-frame rem-card-frame-back">
+              <span class="rem-back-label">MINDSET &amp; OVERTHINKING</span>
+              <p class="rem-quote">"You cannot control every outcome. Focus on what you can change, learn to let go of what you cannot, and give yourself some peace."</p>
+              <span class="rem-back-mark" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="rem-flip-card rem-reveal" tabindex="0" role="button" aria-label="Growth and Life Lessons: Become Your Best Self" aria-pressed="false">
+        <span class="rem-washi rem-washi-purple" aria-hidden="true"></span>
+        <div class="rem-flip-card-inner">
+          <div class="rem-flip-card-front rem-front-tint">
+            <div class="rem-card-frame">
+              <span class="rem-category">GROWTH &amp; LIFE LESSONS</span>
+              <h3 class="rem-title">BECOME YOUR<br />BEST SELF</h3>
+              <svg class="rem-sprig" viewBox="0 0 72 20" fill="none" aria-hidden="true">
+                <path d="M24 14C30 7 36 4 44 6C40 12 32 15 24 14Z" fill="#87966A" fill-opacity="0.46"/>
+                <path d="M24 14C30 10 36 8 42 7" stroke="#87966A" stroke-opacity="0.72" stroke-width="0.95" stroke-linecap="round"/>
+                <circle cx="49" cy="12" r="2.2" fill="#D98D9C" fill-opacity="0.78"/>
+              </svg>
+              <span class="rem-cue" aria-hidden="true">Hover or tap to read</span>
+            </div>
+          </div>
+          <div class="rem-flip-card-back rem-back-cream">
+            <div class="rem-card-frame rem-card-frame-back">
+              <span class="rem-back-label">GROWTH &amp; LIFE LESSONS</span>
+              <p class="rem-quote">"Become someone your younger self would feel safe, happy and proud to grow into. Growth takes patience, courage and consistency."</p>
+              <span class="rem-back-mark" aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Bottom friendship touch note -->
+    <aside class="rem-final-note rem-reveal" aria-label="Final friendship note from Rahella">
+      <span class="rem-washi rem-washi-sage rem-final-tape" aria-hidden="true"></span>
+      <div class="rem-final-inner">
+        <p class="rem-final-heading">One last thing, Buddy...</p>
+        <p class="rem-final-body">Keep growing, keep smiling, keep believing in yourself. No matter how life unfolds, never forget how much potential you carry.</p>
+        <p class="rem-final-sign">Your friend,<br /><span>Rahella ♡</span></p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Full readable vintage lace-edged letter modal / view -->
+  <div
+    id="letter-overlay"
+    class="letter-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letter-salutation"
+    aria-hidden="true"
+  >
+    <div class="letter-backdrop" id="letter-backdrop"></div>
+
+    <div class="letter-dialog-wrap">
+      <button
+        type="button"
+        id="close-letter-btn"
+        class="close-letter-btn"
+        aria-label="Close letter and return to envelope"
+      >
+        <span class="close-icon" aria-hidden="true">✕</span>
+        <span>Close letter</span>
+      </button>
+
+      <article class="letter-paper" id="letter-paper" tabindex="-1">
+        <!-- Scalloped lace border frame -->
+        <div class="letter-lace-frame" aria-hidden="true"></div>
+        <div class="letter-inner-frame" aria-hidden="true"></div>
+
+        <!-- Subtle botanical corner decorations -->
+        <svg class="letter-corner corner-tl" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <path d="M12 84C14 54 28 30 58 18C68 14 78 12 86 12" stroke="#87966A" stroke-opacity="0.72" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M30 48C22 36 22 24 32 18C40 26 38 38 30 48Z" fill="#87966A" fill-opacity="0.38"/>
+          <path d="M46 29C48 16 58 10 68 12C64 24 56 30 46 29Z" fill="#87966A" fill-opacity="0.34"/>
+          <circle cx="24" cy="58" r="3.8" fill="#D98D9C" fill-opacity="0.68"/>
+          <circle cx="38" cy="36" r="3.1" fill="#D98D9C" fill-opacity="0.62"/>
+          <circle cx="62" cy="18" r="2.7" fill="#D98D9C" fill-opacity="0.58"/>
+        </svg>
+        <svg class="letter-corner corner-tr" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <path d="M12 84C14 54 28 30 58 18C68 14 78 12 86 12" stroke="#87966A" stroke-opacity="0.72" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M30 48C22 36 22 24 32 18C40 26 38 38 30 48Z" fill="#87966A" fill-opacity="0.38"/>
+          <path d="M46 29C48 16 58 10 68 12C64 24 56 30 46 29Z" fill="#87966A" fill-opacity="0.34"/>
+          <circle cx="24" cy="58" r="3.8" fill="#D98D9C" fill-opacity="0.68"/>
+          <circle cx="38" cy="36" r="3.1" fill="#D98D9C" fill-opacity="0.62"/>
+          <circle cx="62" cy="18" r="2.7" fill="#D98D9C" fill-opacity="0.58"/>
+        </svg>
+        <svg class="letter-corner corner-bl" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <path d="M12 84C14 54 28 30 58 18C68 14 78 12 86 12" stroke="#87966A" stroke-opacity="0.72" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M30 48C22 36 22 24 32 18C40 26 38 38 30 48Z" fill="#87966A" fill-opacity="0.38"/>
+          <path d="M46 29C48 16 58 10 68 12C64 24 56 30 46 29Z" fill="#87966A" fill-opacity="0.34"/>
+          <circle cx="24" cy="58" r="3.8" fill="#D98D9C" fill-opacity="0.68"/>
+          <circle cx="38" cy="36" r="3.1" fill="#D98D9C" fill-opacity="0.62"/>
+          <circle cx="62" cy="18" r="2.7" fill="#D98D9C" fill-opacity="0.58"/>
+        </svg>
+        <svg class="letter-corner corner-br" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <path d="M12 84C14 54 28 30 58 18C68 14 78 12 86 12" stroke="#87966A" stroke-opacity="0.72" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M30 48C22 36 22 24 32 18C40 26 38 38 30 48Z" fill="#87966A" fill-opacity="0.38"/>
+          <path d="M46 29C48 16 58 10 68 12C64 24 56 30 46 29Z" fill="#87966A" fill-opacity="0.34"/>
+          <circle cx="24" cy="58" r="3.8" fill="#D98D9C" fill-opacity="0.68"/>
+          <circle cx="38" cy="36" r="3.1" fill="#D98D9C" fill-opacity="0.62"/>
+          <circle cx="62" cy="18" r="2.7" fill="#D98D9C" fill-opacity="0.58"/>
+        </svg>
+
+        <!-- Scrollable complete letter content -->
+        <div class="letter-scroll" id="letter-scroll">
+          <div class="letter-meta" aria-hidden="true">
+            <span class="meta-line"></span>
+            <span class="meta-year">2027</span>
+            <span class="meta-line"></span>
+          </div>
+
+          <h2 id="letter-salutation" class="letter-heading">Dear Buddy Abhishek,</h2>
+
+          <div class="letter-body">
+            <p>As you step into this new year, I hope life becomes a little kinder to you. I hope you find peace in places where you once felt lost, courage where you once doubted yourself, and happiness that comes from within.</p>
+
+            <p>Never let difficult experiences turn your heart bitter. Keep working on yourself, build a healthier mindset, become wiser, stronger and a better version of who you were yesterday. Remember, growth takes time, and every little step counts.</p>
+
+            <p>Learn to love yourself, honour your worth, protect your peace, and never settle for less than the respect you deserve. You matter, your dreams matter, and your existence matters more than you realise.</p>
+
+            <p>Keep believing in yourself. There is still so much to experience, achieve, learn and become. May this year bring you better opportunities, genuine people, meaningful connections and beautiful surprises. Sometimes God's plans are far better than anything we could have imagined.</p>
+
+            <p>May you become someone your past self would be proud of, And may the person you're becoming be even happier than the person you once hoped to be.</p>
+
+            <p>Keep striving for your dreams, make your parents proud, give them reasons to smile, and never forget to give yourself the same love, patience and appreciation you give to others.</p>
+
+            <p>May you always be surrounded by genuine people who value your presence, respect your heart, appreciate your efforts and never take your kindness for granted. May you find people who add to your life, not just take from it.</p>
+
+            <p>May God bless you with a beautiful journey ahead, a heart full of contentment, endless barakah and a future better than you ever imagined. Ameen. Inshallah</p>
+
+            <p class="letter-closing">Here's to becoming, achieving, growing and never giving up on yourself Buddy. <span class="closing-heart" aria-label="heart">❤️</span></p>
+          </div>
+
+          <div class="letter-signoff">
+            <p class="signoff-line">With lots of good wishes,</p>
+            <p class="signoff-line">Your another buddy,</p>
+            <p class="signoff-name">Rahella <span class="signoff-heart" aria-hidden="true">♡</span></p>
+          </div>
+
+          <!-- Gentle jump link from finished letter to the reminders section below -->
+          <div class="letter-next-wrap">
+            <button type="button" id="jump-to-reminders-btn" class="letter-next-btn">
+              A few little reminders for you ↓
+            </button>
+          </div>
+
+          <!-- Small botanical flourish at end of letter -->
+          <div class="letter-footer-flourish" aria-hidden="true">
+            <svg viewBox="0 0 180 28" fill="none">
+              <path d="M12 14H72" stroke="#82172D" stroke-opacity="0.28" stroke-width="0.9"/>
+              <path d="M108 14H168" stroke="#82172D" stroke-opacity="0.28" stroke-width="0.9"/>
+              <path d="M90 6C92 10 96 12 96 14C96 18 92 21 90 22C88 21 84 18 84 14C84 12 88 10 90 6Z" fill="#D98D9C" fill-opacity="0.62"/>
+              <circle cx="78" cy="14" r="1.8" fill="#87966A" fill-opacity="0.65"/>
+              <circle cx="102" cy="14" r="1.8" fill="#87966A" fill-opacity="0.65"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

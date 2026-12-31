@@ -1,0 +1,2376 @@
+/* =====================================================================
+   A LITTLE LETTER FOR BUDDY — 2027
+   Vintage Stationery Theme & 3D Envelope Animation
+   ===================================================================== */
+
+:root {
+  --dusty-blue: #829BB8;
+  --dusty-blue-deep: #647F9F;
+  --burgundy: #82172D;
+  --burgundy-dark: #5A0C1D;
+  --burgundy-light: #A12640;
+  --cream: #FFF0D9;
+  --cream-soft: #FFF7E9;
+  --beige: #E9D6B9;
+  --sage: #87966A;
+  --dusty-pink: #D98D9C;
+  --ink: #49352F;
+  --ink-soft: #684E45;
+
+  --font-script: "Dancing Script", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  background-color: var(--dusty-blue);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+body.state-open,
+body.state-opening {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------
+   Background: Dusty blue handmade textured paper
+   --------------------------------------------------------------------- */
+.paper-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-color: var(--dusty-blue);
+  background-image:
+    radial-gradient(ellipse at 22% 24%, rgba(255, 248, 236, 0.16) 0%, transparent 52%),
+    radial-gradient(ellipse at 78% 18%, rgba(206, 222, 238, 0.22) 0%, transparent 48%),
+    radial-gradient(ellipse at 65% 82%, rgba(92, 118, 148, 0.28) 0%, transparent 55%),
+    url("assets/bg-paper.jpg");
+  background-size: cover, cover, cover, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle handmade fiber grain overlay */
+.paper-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgba(56, 74, 96, 0.32) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 248, 238, 0.015) 0px,
+      rgba(255, 248, 238, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* ---------------------------------------------------------------------
+   Decorative layer (botanical branches, stars, doodles, floating petals)
+   --------------------------------------------------------------------- */
+.decor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.botanical {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(48, 66, 88, 0.16));
+}
+
+.botanical-tl {
+  top: -10px;
+  left: -12px;
+  width: clamp(140px, 19vw, 250px);
+  opacity: 0.9;
+}
+
+.botanical-bl {
+  bottom: -10px;
+  left: -10px;
+  width: clamp(130px, 17vw, 230px);
+  opacity: 0.85;
+}
+
+.botanical-tr {
+  top: -8px;
+  right: -12px;
+  width: clamp(135px, 18vw, 240px);
+  opacity: 0.88;
+}
+
+.botanical-br {
+  bottom: -8px;
+  right: -8px;
+  width: clamp(110px, 13vw, 180px);
+  opacity: 0.8;
+}
+
+.doodle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.doodle-1 {
+  top: 16%;
+  left: 29%;
+  width: 66px;
+  transform: rotate(-10deg);
+}
+
+.doodle-2 {
+  bottom: 11%;
+  left: 31%;
+  width: 34px;
+  transform: rotate(-12deg);
+}
+
+.doodle-3 {
+  bottom: 13%;
+  right: 32%;
+  width: 58px;
+  transform: rotate(6deg);
+}
+
+/* Twinkling vintage stars */
+.stars-layer,
+.petals-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vintage-star {
+  position: absolute;
+  opacity: 0.25;
+  animation: twinkle var(--twinkle-dur, 4.5s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  transform-origin: center;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.12) rotate(10deg);
+  }
+}
+
+/* Gentle floating pink petals */
+.floating-petal {
+  position: absolute;
+  top: -40px;
+  width: var(--petal-size, 18px);
+  height: auto;
+  opacity: 0;
+  animation: petalDrift var(--petal-dur, 15s) linear var(--petal-delay, 0s) infinite;
+  filter: drop-shadow(0 3px 5px rgba(55, 68, 86, 0.22));
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.78);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 42px), 52vh, 0) rotate(160deg);
+  }
+  90% {
+    opacity: var(--petal-opacity, 0.78);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-end-x, -26px), 108vh, 0) rotate(320deg);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Top minimal heading with handwriting reveal
+   --------------------------------------------------------------------- */
+.top-heading {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  text-align: center;
+  padding: clamp(18px, 3.2vh, 36px) 18px 0;
+  flex-shrink: 0;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+body.state-open .top-heading,
+body.state-opening .top-heading {
+  opacity: 0.25;
+  transform: translateY(-6px);
+}
+
+.heading-text {
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 3.2vw, 2.65rem);
+  line-height: 1.25;
+  color: var(--cream);
+  text-shadow:
+    0 2px 10px rgba(42, 58, 78, 0.38),
+    0 1px 0 rgba(73, 53, 47, 0.28);
+  letter-spacing: 0.01em;
+  animation: handwritingReveal 1.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.heading-emoji {
+  display: inline-block;
+  font-size: 0.76em;
+  vertical-align: middle;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 2px 4px rgba(42, 58, 78, 0.25));
+}
+
+/* Tiny decorative bow & heart underneath top heading */
+.heading-ornament {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+  pointer-events: none;
+  animation: ornamentFadeIn 1.4s ease 0.6s both;
+}
+
+.heading-bow-svg {
+  width: clamp(92px, 11vw, 124px);
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(42, 58, 78, 0.24));
+}
+
+@keyframes ornamentFadeIn {
+  0% { opacity: 0; transform: translateY(4px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes handwritingReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(6px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Main desktop vintage stationery layout
+   --------------------------------------------------------------------- */
+.desk-scene {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.92fr) minmax(380px, 1.55fr) minmax(240px, 1.05fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(14px, 2.5vw, 38px);
+  padding: clamp(12px, 2.5vh, 28px) clamp(16px, 3vw, 44px) clamp(24px, 4vh, 42px);
+  transition: filter 0.6s ease, opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.state-open .desk-scene {
+  filter: blur(2px) saturate(0.86);
+  opacity: 0.45;
+  transform: scale(0.985);
+}
+
+/* ---------------------------------------------------------------------
+   LEFT SIDE: Torn-paper motivational quote cards
+   --------------------------------------------------------------------- */
+.quotes-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 3.6vh, 38px);
+  width: 100%;
+  padding-top: 8px;
+}
+
+.quote-card {
+  position: relative;
+  width: clamp(190px, 17.5vw, 240px);
+  filter: drop-shadow(0 10px 18px rgba(42, 56, 74, 0.28)) drop-shadow(0 2px 4px rgba(42, 56, 74, 0.2));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  will-change: transform;
+}
+
+.quote-card-1 {
+  transform: rotate(-4.2deg) translateX(8px);
+  animation: floatCard1 6.8s ease-in-out infinite;
+}
+
+.quote-card-2 {
+  transform: rotate(3.2deg) translateX(-10px);
+  animation: floatCard2 7.6s ease-in-out -1.4s infinite;
+}
+
+.quote-card-3 {
+  transform: rotate(-2.8deg) translateX(12px);
+  animation: floatCard3 7.1s ease-in-out -2.8s infinite;
+}
+
+.quote-card:hover {
+  animation-play-state: paused;
+  filter: drop-shadow(0 16px 24px rgba(38, 52, 70, 0.34)) drop-shadow(0 4px 6px rgba(38, 52, 70, 0.22));
+  z-index: 6;
+}
+
+.quote-card-1:hover {
+  transform: rotate(-2deg) translate(8px, -6px) scale(1.03);
+}
+
+.quote-card-2:hover {
+  transform: rotate(1.2deg) translate(-10px, -6px) scale(1.03);
+}
+
+.quote-card-3:hover {
+  transform: rotate(-0.8deg) translate(12px, -6px) scale(1.03);
+}
+
+@keyframes floatCard1 {
+  0%, 100% { transform: rotate(-4.2deg) translate(8px, 0px); }
+  50% { transform: rotate(-3.4deg) translate(8px, -7px); }
+}
+
+@keyframes floatCard2 {
+  0%, 100% { transform: rotate(3.2deg) translate(-10px, 0px); }
+  50% { transform: rotate(2.4deg) translate(-10px, -6px); }
+}
+
+@keyframes floatCard3 {
+  0%, 100% { transform: rotate(-2.8deg) translate(12px, 0px); }
+  50% { transform: rotate(-2.1deg) translate(12px, -8px); }
+}
+
+/* Torn cream vintage paper body */
+.torn-paper {
+  position: relative;
+  padding: 26px 22px 22px;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(155deg, rgba(255, 250, 240, 0.72) 0%, rgba(233, 214, 185, 0.36) 100%),
+    url("assets/cream-paper.jpg");
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  border: 1px solid rgba(162, 134, 106, 0.16);
+}
+
+.torn-shape-1 {
+  clip-path: polygon(
+    1% 4%, 7% 1%, 15% 3%, 24% 0%, 34% 2%, 44% 0%, 54% 2%, 63% 0%, 73% 3%, 82% 1%, 91% 3%, 99% 1%,
+    100% 12%, 98% 24%, 100% 38%, 98% 52%, 100% 67%, 98% 82%, 99% 95%,
+    93% 99%, 84% 97%, 75% 100%, 64% 98%, 54% 100%, 44% 97%, 34% 100%, 24% 98%, 14% 100%, 5% 97%, 0% 99%,
+    2% 85%, 0% 71%, 2% 56%, 0% 41%, 2% 26%, 0% 13%
+  );
+}
+
+.torn-shape-2 {
+  clip-path: polygon(
+    0% 2%, 9% 0%, 19% 2%, 29% 1%, 39% 3%, 49% 0%, 59% 2%, 69% 0%, 79% 2%, 89% 0%, 99% 3%,
+    99% 15%, 100% 29%, 98% 44%, 100% 60%, 98% 76%, 100% 91%,
+    96% 99%, 86% 97%, 76% 100%, 66% 97%, 56% 100%, 46% 98%, 35% 100%, 25% 97%, 15% 100%, 4% 98%, 0% 96%,
+    1% 81%, 0% 65%, 2% 49%, 0% 33%, 2% 17%
+  );
+}
+
+.torn-shape-3 {
+  clip-path: polygon(
+    2% 3%, 11% 1%, 22% 3%, 32% 0%, 43% 2%, 53% 0%, 63% 3%, 73% 1%, 83% 3%, 93% 0%, 100% 4%,
+    98% 18%, 100% 33%, 98% 49%, 100% 64%, 98% 79%, 99% 94%,
+    91% 99%, 81% 97%, 70% 100%, 60% 97%, 49% 100%, 39% 98%, 29% 100%, 19% 97%, 9% 100%, 1% 97%,
+    0% 82%, 2% 68%, 0% 52%, 2% 37%, 0% 22%, 1% 9%
+  );
+}
+
+/* Purple gingham washi tape */
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 68px;
+  height: 22px;
+  z-index: 4;
+  pointer-events: none;
+  background-color: rgba(240, 232, 246, 0.78);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(147, 118, 174, 0.36) 0px,
+      rgba(147, 118, 174, 0.36) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(147, 118, 174, 0.34) 0px,
+      rgba(147, 118, 174, 0.34) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  box-shadow: 0 2px 5px rgba(56, 46, 68, 0.22);
+  clip-path: polygon(
+    2% 0%, 98% 2%, 95% 22%, 100% 42%, 96% 64%, 100% 84%, 97% 100%,
+    3% 98%, 0% 80%, 4% 58%, 0% 38%, 4% 18%
+  );
+}
+
+.washi-1 { transform: translateX(-50%) rotate(-3deg); }
+.washi-2 { transform: translateX(-50%) rotate(4deg); }
+.washi-3 { transform: translateX(-50%) rotate(-2deg); }
+
+.quote-text {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: clamp(1.22rem, 1.55vw, 1.44rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.heart-doodle {
+  color: var(--burgundy-light);
+  font-size: 0.92em;
+  display: inline-block;
+  transform: rotate(6deg);
+}
+
+.quote-underline {
+  display: block;
+  width: 78%;
+  height: 14px;
+  margin: 6px auto 0;
+}
+
+.card-doodle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.card-doodle-spark {
+  top: 12px;
+  right: 12px;
+  width: 15px;
+  height: 15px;
+}
+
+.card-doodle-sun {
+  bottom: 10px;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+}
+
+.card-doodle-leaf {
+  bottom: 10px;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------------------------------------------------------------------
+   LEFT SIDE UPGRADE: Four interactive vintage flip cards (0.8s 3D flip)
+   --------------------------------------------------------------------- */
+.flip-cards-column {
+  gap: clamp(18px, 2.5vh, 26px);
+  padding-top: 4px;
+}
+
+.flip-card {
+  position: relative;
+  width: clamp(198px, 18.2vw, 244px);
+  height: clamp(116px, 14vh, 134px);
+  perspective: 1000px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 9px 16px rgba(42, 56, 74, 0.26)) drop-shadow(0 2px 4px rgba(42, 56, 74, 0.18));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.flip-card-1 { transform: rotate(-3.2deg) translateX(6px); }
+.flip-card-2 { transform: rotate(2.4deg) translateX(-8px); }
+.flip-card-3 { transform: rotate(-2.1deg) translateX(10px); }
+.flip-card-4 { transform: rotate(2.8deg) translateX(-6px); }
+
+.flip-card:hover,
+.flip-card:focus-visible,
+.flip-card.is-flipped {
+  z-index: 8;
+  filter: drop-shadow(0 14px 22px rgba(38, 52, 70, 0.34)) drop-shadow(0 4px 7px rgba(38, 52, 70, 0.22));
+}
+
+.flip-card-1:hover, .flip-card-1.is-flipped { transform: rotate(-0.6deg) translate(6px, -3px) scale(1.03); }
+.flip-card-2:hover, .flip-card-2.is-flipped { transform: rotate(0.6deg) translate(-8px, -3px) scale(1.03); }
+.flip-card-3:hover, .flip-card-3.is-flipped { transform: rotate(-0.4deg) translate(10px, -3px) scale(1.03); }
+.flip-card-4:hover, .flip-card-4.is-flipped { transform: rotate(0.6deg) translate(-6px, -3px) scale(1.03); }
+
+.flip-card:focus-visible .flip-card-inner {
+  box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px rgba(130, 23, 45, 0.6);
+  border-radius: 6px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+/* Desktop hover flips; .is-flipped handles mobile tap & keyboard toggle */
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 6px;
+  padding: 7px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Cream & dusty-blue vintage paper themes */
+.flip-theme-cream .flip-card-front,
+.flip-back-cream {
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(155deg, rgba(255, 252, 245, 0.68) 0%, rgba(233, 214, 185, 0.42) 100%),
+    url("assets/cream-paper.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(162, 134, 106, 0.34);
+}
+
+.flip-theme-blue .flip-card-front,
+.flip-back-blue {
+  background-color: #B4C6DA;
+  background-image:
+    linear-gradient(155deg, rgba(232, 240, 248, 0.56) 0%, rgba(130, 155, 184, 0.52) 100%),
+    url("assets/bg-paper.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(130, 23, 45, 0.2);
+}
+
+.flip-border {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  border: 1px dashed rgba(130, 23, 45, 0.32);
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.flip-num {
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.66rem;
+  color: var(--burgundy);
+  opacity: 0.62;
+  letter-spacing: 0.06em;
+}
+
+.flip-title {
+  margin: 4px 0 3px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.76rem, 0.92vw, 0.88rem);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: var(--burgundy);
+}
+
+.flip-botanical {
+  width: 58px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.flip-hint {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  opacity: 0.72;
+  letter-spacing: 0.03em;
+}
+
+.flip-message {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(0.76rem, 0.88vw, 0.84rem);
+  line-height: 1.38;
+  color: var(--burgundy);
+}
+
+.flip-theme-cream .flip-back-blue .flip-message {
+  color: #4F0E1D;
+}
+
+.flip-heart {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--burgundy);
+  opacity: 0.78;
+  line-height: 1;
+}
+
+/* Gingham tape variations scoped to flip cards */
+.flip-tape {
+  top: -10px;
+  width: 58px;
+  height: 18px;
+  z-index: 5;
+}
+
+.washi-pink {
+  background-color: rgba(250, 236, 239, 0.82);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(217, 141, 156, 0.42) 0px, rgba(217, 141, 156, 0.42) 6px, transparent 6px, transparent 12px),
+    repeating-linear-gradient(0deg, rgba(217, 141, 156, 0.36) 0px, rgba(217, 141, 156, 0.36) 6px, transparent 6px, transparent 12px);
+}
+
+.washi-sage {
+  background-color: rgba(240, 244, 234, 0.82);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(135, 150, 106, 0.4) 0px, rgba(135, 150, 106, 0.4) 6px, transparent 6px, transparent 12px),
+    repeating-linear-gradient(0deg, rgba(135, 150, 106, 0.34) 0px, rgba(135, 150, 106, 0.34) 6px, transparent 6px, transparent 12px);
+}
+
+.washi-4 {
+  transform: translateX(-50%) rotate(3deg);
+  background-color: rgba(232, 239, 248, 0.82);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(130, 155, 184, 0.42) 0px, rgba(130, 155, 184, 0.42) 6px, transparent 6px, transparent 12px),
+    repeating-linear-gradient(0deg, rgba(130, 155, 184, 0.36) 0px, rgba(130, 155, 184, 0.36) 6px, transparent 6px, transparent 12px);
+}
+
+/* ---------------------------------------------------------------------
+   CENTRE: Deep Burgundy Vintage Envelope (3D Interactive)
+   --------------------------------------------------------------------- */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 28px 6px 8px;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(500px, 90vw, 44vw);
+  min-width: 340px;
+  aspect-ratio: 500 / 332;
+  cursor: pointer;
+  outline: none;
+  perspective: 1450px;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-wrapper:focus-visible {
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px rgba(130, 23, 45, 0.6);
+  border-radius: 6px;
+}
+
+body.state-closed .envelope-wrapper:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+}
+
+body.state-closed .envelope-wrapper:hover .wax-seal-holder {
+  transform: translate3d(-50%, -50%, 14px) scale(1.06);
+}
+
+body.state-closed .envelope-wrapper:hover .envelope-shadow {
+  transform: translateX(-50%) scaleX(1.03);
+  opacity: 0.56;
+}
+
+body.state-opening .envelope-wrapper,
+body.state-open .envelope-wrapper {
+  cursor: default;
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  width: 92%;
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(36, 42, 54, 0.5) 0%, rgba(36, 42, 54, 0.16) 54%, transparent 76%);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.envelope-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1450px;
+}
+
+/* Envelope back panel + warm parchment interior lining */
+.env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 4px;
+  background-color: var(--burgundy-dark);
+  background-image:
+    linear-gradient(180deg, rgba(44, 6, 15, 0.5) 0%, rgba(92, 14, 30, 0.25) 100%),
+    url("assets/burgundy-paper.jpg");
+  background-size: cover;
+  overflow: hidden;
+  box-shadow:
+    0 20px 44px rgba(34, 42, 56, 0.42),
+    0 6px 14px rgba(34, 10, 18, 0.34);
+}
+
+.env-inner-liner {
+  position: absolute;
+  inset: 8px 10px 10px;
+  border-radius: 2px;
+  background-color: var(--beige);
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 240, 217, 0.65), transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(135, 150, 106, 0.08) 0px,
+      rgba(135, 150, 106, 0.08) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    url("assets/cream-paper.jpg");
+  background-size: cover, auto, cover;
+  box-shadow: inset 0 12px 26px rgba(68, 22, 30, 0.28);
+}
+
+/* Cream lace-edged letter partially visible peeking inside the envelope */
+.letter-peek {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 10%;
+  height: 92%;
+  z-index: 2;
+  transform: translateY(-18%);
+  transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.letter-peek-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 246, 0.42) 0%, rgba(255, 240, 217, 0.25) 60%, rgba(233, 214, 185, 0.3) 100%),
+    url("assets/cream-paper.jpg");
+  background-size: cover;
+  box-shadow:
+    0 -2px 10px rgba(48, 12, 20, 0.2),
+    0 6px 18px rgba(48, 12, 20, 0.24);
+  overflow: hidden;
+  border: 1px solid rgba(196, 174, 146, 0.48);
+}
+
+/* Delicate scalloped cream lace peeking along the top rim */
+.peek-lace-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background-image:
+    radial-gradient(circle at 10px 8px, transparent 2.8px, rgba(255, 255, 255, 0.94) 3.2px, rgba(255, 255, 255, 0.94) 6.2px, rgba(214, 194, 168, 0.48) 6.6px, transparent 7.2px);
+  background-size: 20px 16px;
+  background-repeat: repeat-x;
+  border-bottom: 1px dotted rgba(130, 23, 45, 0.26);
+}
+
+.peek-content {
+  padding: 20px 24px 18px;
+  text-align: center;
+}
+
+.peek-salutation {
+  display: block;
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: clamp(1.08rem, 1.85vw, 1.52rem);
+  line-height: 1.15;
+  color: var(--burgundy);
+  opacity: 0.94;
+  margin-bottom: 16px;
+}
+
+.peek-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.peek-lines span {
+  display: block;
+  width: 82%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(73, 53, 47, 0.16);
+}
+
+.peek-lines span.short {
+  width: 56%;
+}
+
+.peek-sprig {
+  width: 60px;
+  height: 20px;
+  margin-top: 14px;
+}
+
+/* Front triangular pocket folds */
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.env-flap-left,
+.env-flap-right,
+.env-flap-bottom {
+  position: absolute;
+  inset: 0;
+  background-color: var(--burgundy);
+  background-image: url("assets/burgundy-paper.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Left triangular fold */
+.env-flap-left {
+  clip-path: polygon(0% 0%, 54% 51%, 0% 100%);
+  box-shadow: inset -12px 0 22px rgba(42, 6, 15, 0.3);
+  filter: brightness(0.95);
+}
+
+.env-flap-left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 200, 210, 0.08) 0%, transparent 45%, rgba(36, 4, 12, 0.28) 100%);
+}
+
+/* Right triangular fold */
+.env-flap-right {
+  clip-path: polygon(100% 0%, 46% 51%, 100% 100%);
+  filter: brightness(0.9);
+}
+
+.env-flap-right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(235deg, rgba(255, 200, 210, 0.06) 0%, transparent 45%, rgba(32, 4, 12, 0.32) 100%);
+}
+
+/* Bottom triangular fold overlapping sides */
+.env-flap-bottom {
+  clip-path: polygon(0% 100%, 47.5% 47%, 52.5% 47%, 100% 100%);
+  filter: brightness(1.02);
+}
+
+.env-flap-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(40, 4, 12, 0.22) 0%, rgba(130, 23, 45, 0.02) 55%, rgba(255, 198, 210, 0.14) 100%);
+}
+
+/* Subtle paper crease lines for ultra-realistic folded look */
+.env-crease-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom right, transparent 49.6%, rgba(44, 6, 15, 0.32) 50%, rgba(255, 200, 212, 0.12) 50.4%, transparent 51%),
+    linear-gradient(to bottom left, transparent 49.6%, rgba(44, 6, 15, 0.32) 50%, rgba(255, 200, 212, 0.12) 50.4%, transparent 51%);
+  background-size: 52% 52%, 52% 52%;
+  background-position: left bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: 0.72;
+}
+
+/* Upper triangular 3D flap */
+.env-flap-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 66%;
+  z-index: 4;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transition: transform 0.85s cubic-bezier(0.36, 0.04, 0.22, 1);
+  will-change: transform;
+}
+
+.env-flap-top-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flap-triangle-texture {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 0%, 100% 0%, 52.8% 90%, 50% 95%, 47.2% 90%);
+  background-color: var(--burgundy);
+  background-image:
+    linear-gradient(180deg, rgba(168, 44, 68, 0.22) 0%, rgba(130, 23, 45, 0.06) 52%, rgba(48, 6, 15, 0.34) 100%),
+    url("assets/burgundy-paper.jpg");
+  background-size: cover;
+  background-position: center top;
+  box-shadow: 0 10px 20px rgba(34, 4, 12, 0.4);
+}
+
+.flap-gold-stitch {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(2% 1.8%, 98% 1.8%, 50% 91%);
+  border-top: 1px solid rgba(255, 215, 200, 0.16);
+  background: linear-gradient(180deg, rgba(255, 224, 214, 0.09) 0%, transparent 18%);
+  pointer-events: none;
+}
+
+/* Back face of the flap (visible once rotated past 90deg) */
+.env-flap-inside {
+  transform: rotateX(180deg);
+}
+
+.flap-inside-texture {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 0%, 100% 0%, 52.8% 90%, 50% 95%, 47.2% 90%);
+  background-color: var(--burgundy-dark);
+  background-image:
+    linear-gradient(0deg, rgba(46, 6, 14, 0.45) 0%, rgba(114, 20, 40, 0.2) 100%),
+    url("assets/burgundy-paper.jpg");
+  background-size: cover;
+}
+
+.flap-inside-border {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(4% 4%, 96% 4%, 50% 85%);
+  background-color: var(--cream);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(135, 150, 106, 0.09) 0px,
+      rgba(135, 150, 106, 0.09) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    url("assets/cream-paper.jpg");
+  background-size: auto, cover;
+  opacity: 0.94;
+}
+
+/* Circular burgundy wax seal */
+.wax-seal-holder {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: clamp(76px, 18%, 94px);
+  aspect-ratio: 1;
+  transform: translate3d(-50%, -50%, 14px) scale(1);
+  z-index: 6;
+  pointer-events: none;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    filter 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.wax-seal-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Animation classes toggled by script.js */
+.envelope-wrapper.seal-gone .wax-seal-holder {
+  opacity: 0;
+  transform: translate3d(-50%, -64%, 18px) scale(1.18) rotate(-8deg);
+  filter: blur(2px);
+}
+
+.envelope-wrapper.flap-open .env-flap-top {
+  transform: rotateX(180deg);
+}
+
+.envelope-wrapper.flap-behind .env-flap-top {
+  z-index: 0;
+  transform: rotateX(180deg);
+}
+
+.envelope-wrapper.letter-rising .letter-peek {
+  transform: translateY(-64%) scale(1.03);
+}
+
+.envelope-wrapper.letter-front .letter-peek {
+  z-index: 8;
+  transform: translateY(-82%) scale(1.08);
+  opacity: 1;
+}
+
+body.state-open .envelope-wrapper .letter-peek {
+  opacity: 0;
+}
+
+/* Click prompt underneath envelope */
+.envelope-hint {
+  margin: 34px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.86rem, 1.05vw, 0.98rem);
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-shadow: 0 2px 8px rgba(42, 56, 74, 0.36);
+  opacity: 0.92;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  animation: gentlePulse 3.4s ease-in-out infinite;
+}
+
+.envelope-hint.hidden {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: none;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.72; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ---------------------------------------------------------------------
+   RIGHT SIDE: Pink Tulip Bouquet + Lace Ribbon Accent + Friendship Tag
+   --------------------------------------------------------------------- */
+.bouquet-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-top: 8px;
+}
+
+.bouquet-wrap {
+  position: relative;
+  width: clamp(230px, 24vw, 355px);
+  transform-origin: 55% 88%;
+  animation: bouquetSway 7.5s ease-in-out infinite;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+  will-change: transform;
+}
+
+.bouquet-wrap:hover {
+  animation-play-state: paused;
+  transform: rotate(0.4deg) translateY(-6px) scale(1.03);
+}
+
+.bouquet-wrap:hover .tulip-bouquet-img {
+  filter: drop-shadow(0 20px 30px rgba(38, 52, 72, 0.34));
+}
+
+.tulip-bouquet-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 24px rgba(42, 58, 78, 0.28));
+  transition: filter 0.55s ease;
+}
+
+/* Delicate lace ribbon bow accent over the wrapped waist */
+.bouquet-lace-bow {
+  position: absolute;
+  left: 44%;
+  top: 63.5%;
+  width: 34%;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 3px rgba(73, 53, 47, 0.16));
+}
+
+/* Vintage handwritten friendship tag tied to the bouquet */
+.friendship-tag {
+  position: absolute;
+  right: 4%;
+  bottom: 18%;
+  padding: 8px 13px 8px 18px;
+  border-radius: 3px 10px 10px 3px;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(145deg, rgba(255, 252, 245, 0.78) 0%, rgba(233, 214, 185, 0.45) 100%),
+    url("assets/cream-paper.jpg");
+  background-size: cover;
+  border: 1px solid rgba(162, 134, 106, 0.4);
+  box-shadow:
+    0 6px 14px rgba(42, 56, 74, 0.24),
+    0 1px 2px rgba(73, 53, 47, 0.18);
+  transform: rotate(9deg);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.bouquet-wrap:hover .friendship-tag {
+  transform: rotate(4deg) translateY(-2px);
+}
+
+.tag-string {
+  position: absolute;
+  top: 50%;
+  left: -34px;
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(233, 214, 185, 0.4), rgba(138, 110, 82, 0.7));
+  transform: translateY(-50%) rotate(-18deg);
+  transform-origin: right center;
+}
+
+.tag-hole {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--dusty-blue);
+  border: 1px solid rgba(162, 134, 106, 0.65);
+}
+
+.tag-text {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: clamp(0.84rem, 1.02vw, 1.02rem);
+  color: var(--burgundy);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.tag-heart {
+  color: var(--dusty-pink);
+  font-size: 0.92em;
+}
+
+@keyframes bouquetSway {
+  0%, 100% { transform: rotate(2deg) translateY(0); }
+  50% { transform: rotate(-1.2deg) translateY(-6px); }
+}
+
+/* ---------------------------------------------------------------------
+   FULL READABLE LETTER OVERLAY (Cream lace-edged vintage paper)
+   --------------------------------------------------------------------- */
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 32px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.letter-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.letter-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(58, 76, 98, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.letter-dialog-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 100%);
+  max-height: min(90svh, 880px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(84px) scale(0.56);
+  opacity: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.letter-overlay.visible .letter-dialog-wrap {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Small "Close letter" button */
+.close-letter-btn {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 240, 217, 0.65);
+  border-radius: 999px;
+  background: rgba(130, 23, 45, 0.92);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(42, 16, 24, 0.3);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.close-letter-btn:hover {
+  background: var(--burgundy-light);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(42, 16, 24, 0.38);
+}
+
+.close-letter-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.close-icon {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+/* Large cream lace-edged letter sheet */
+.letter-paper {
+  position: relative;
+  width: 100%;
+  max-height: calc(min(90svh, 880px) - 52px);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 253, 247, 0.78) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 88%, rgba(233, 214, 185, 0.45) 0%, transparent 58%),
+    url("assets/cream-paper.jpg");
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    0 28px 65px rgba(32, 42, 56, 0.42),
+    0 8px 22px rgba(73, 53, 47, 0.2),
+    inset 0 0 0 1px rgba(196, 174, 146, 0.55);
+  outline: none;
+}
+
+/* Outer lace-style scalloped border (clean rounded corners with zero spikes) */
+.letter-lace-frame {
+  position: absolute;
+  inset: -5px;
+  border-radius: 16px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 10px, transparent 3.1px, rgba(255, 250, 243, 0.96) 3.5px, rgba(255, 250, 243, 0.96) 7.8px, rgba(206, 186, 160, 0.44) 8.3px, transparent 8.8px) 16px top / 24px 16px repeat-x,
+    radial-gradient(circle at 12px 6px, transparent 3.1px, rgba(255, 250, 243, 0.96) 3.5px, rgba(255, 250, 243, 0.96) 7.8px, rgba(206, 186, 160, 0.44) 8.3px, transparent 8.8px) 16px bottom / 24px 16px repeat-x,
+    radial-gradient(circle at 10px 12px, transparent 3.1px, rgba(255, 250, 243, 0.96) 3.5px, rgba(255, 250, 243, 0.96) 7.8px, rgba(206, 186, 160, 0.44) 8.3px, transparent 8.8px) left 16px / 16px 24px repeat-y,
+    radial-gradient(circle at 6px 12px, transparent 3.1px, rgba(255, 250, 243, 0.96) 3.5px, rgba(255, 250, 243, 0.96) 7.8px, rgba(206, 186, 160, 0.44) 8.3px, transparent 8.8px) right 16px / 16px 24px repeat-y;
+  clip-path: inset(0 round 16px);
+  filter: drop-shadow(0 2px 3px rgba(58, 42, 34, 0.14));
+}
+
+/* Inner fine vintage frame */
+.letter-inner-frame {
+  position: absolute;
+  inset: 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(130, 23, 45, 0.2);
+  outline: 1px dashed rgba(135, 150, 106, 0.36);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+
+/* Botanical corner sprigs */
+.letter-corner {
+  position: absolute;
+  width: clamp(56px, 8.2vw, 86px);
+  height: clamp(56px, 8.2vw, 86px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.95;
+}
+
+.corner-tl { top: 18px; left: 18px; }
+.corner-tr { top: 18px; right: 24px; transform: scaleX(-1); }
+.corner-bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+.corner-br { bottom: 18px; right: 24px; transform: scale(-1, -1); }
+
+/* Vertically scrollable body */
+.letter-scroll {
+  position: relative;
+  z-index: 3;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(28px, 4.5vw, 48px) clamp(22px, 5vw, 56px) clamp(32px, 4.5vw, 48px);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 23, 45, 0.35) rgba(233, 214, 185, 0.3);
+}
+
+.letter-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.letter-scroll::-webkit-scrollbar-track {
+  background: rgba(233, 214, 185, 0.35);
+  border-radius: 99px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(130, 23, 45, 0.34);
+  border-radius: 99px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(130, 23, 45, 0.52);
+}
+
+.letter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.meta-line {
+  width: 44px;
+  height: 1px;
+  background: rgba(130, 23, 45, 0.28);
+}
+
+.meta-year {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--burgundy);
+  opacity: 0.75;
+}
+
+.letter-heading {
+  margin: 0 0 24px;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(2.15rem, 4.2vw, 3rem);
+  line-height: 1.2;
+  color: var(--burgundy);
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.8);
+}
+
+.letter-body p {
+  margin: 0 0 1.28em;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.45vw, 1.26rem);
+  line-height: 1.84;
+  color: var(--ink);
+  letter-spacing: 0.006em;
+}
+
+.letter-body p.letter-closing {
+  margin-top: 1.65em;
+  margin-bottom: 0.4em;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.14rem, 1.5vw, 1.3rem);
+  color: var(--burgundy);
+}
+
+.closing-heart {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 2px;
+}
+
+.letter-footer-flourish {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.letter-footer-flourish svg {
+  width: 170px;
+  height: 28px;
+}
+
+/* ---------------------------------------------------------------------
+   RESPONSIVE DESIGN
+   --------------------------------------------------------------------- */
+
+/* Tablet */
+@media (max-width: 1080px) {
+  .desk-scene {
+    grid-template-columns: minmax(176px, 0.88fr) minmax(300px, 1.32fr) minmax(176px, 0.88fr);
+    gap: 14px;
+    padding: 14px 20px 30px;
+  }
+
+  .flip-card {
+    width: clamp(164px, 20vw, 206px);
+    height: 118px;
+  }
+
+  .flip-title {
+    font-size: 0.72rem;
+  }
+
+  .flip-message {
+    font-size: 0.72rem;
+    line-height: 1.32;
+  }
+
+  .friendship-tag {
+    right: -4%;
+    bottom: 15%;
+    padding: 6px 10px 6px 15px;
+  }
+
+  .tag-text {
+    font-size: 0.8rem;
+  }
+
+  .quote-card {
+    width: clamp(158px, 19vw, 200px);
+  }
+
+  .torn-paper {
+    padding: 22px 14px 18px;
+  }
+
+  .quote-text {
+    font-size: clamp(1.05rem, 1.7vw, 1.24rem);
+  }
+
+  .envelope-wrapper {
+    width: min(410px, 46vw);
+    min-width: 280px;
+  }
+
+  .bouquet-wrap {
+    width: clamp(175px, 22vw, 260px);
+  }
+
+  .doodle-1,
+  .doodle-2,
+  .doodle-3 {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 780px) {
+  body {
+    justify-content: flex-start;
+  }
+
+  .top-heading {
+    padding: 24px 16px 12px;
+  }
+
+  .heading-text {
+    font-size: clamp(1.36rem, 5.2vw, 1.9rem);
+  }
+
+  .desk-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 18px 14px 36px;
+  }
+
+  /* Envelope stays front and center right below heading */
+  .envelope-stage {
+    order: 1;
+    padding: 36px 0 4px;
+  }
+
+  .envelope-wrapper {
+    width: min(360px, 90vw);
+    min-width: 0;
+  }
+
+  .peek-content {
+    padding: 16px 14px 12px;
+  }
+
+  .peek-salutation {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .envelope-hint {
+    margin-top: 22px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* Compact 2x2 layout for the four interactive flip cards */
+  .quotes-column,
+  .flip-cards-column {
+    order: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px 10px;
+    padding-top: 8px;
+  }
+
+  .flip-card {
+    width: calc(50% - 6px);
+    max-width: 184px;
+    height: 132px;
+  }
+
+  .flip-card-1 { transform: rotate(-1.8deg); }
+  .flip-card-2 { transform: rotate(1.6deg); }
+  .flip-card-3 { transform: rotate(1.4deg); }
+  .flip-card-4 { transform: rotate(-1.6deg); }
+
+  .flip-card-1:hover, .flip-card-1.is-flipped,
+  .flip-card-2:hover, .flip-card-2.is-flipped,
+  .flip-card-3:hover, .flip-card-3.is-flipped,
+  .flip-card-4:hover, .flip-card-4.is-flipped {
+    transform: rotate(0deg) translateY(-2px);
+  }
+
+  .flip-title {
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+  }
+
+  .flip-message {
+    font-size: 0.72rem;
+    line-height: 1.32;
+  }
+
+  .flip-border {
+    padding: 8px 8px 6px;
+  }
+
+  .flip-tape {
+    width: 48px;
+    height: 15px;
+    top: -8px;
+  }
+
+  .friendship-tag {
+    right: -6%;
+    bottom: 16%;
+    padding: 6px 10px 6px 15px;
+  }
+
+  .tag-text {
+    font-size: 0.84rem;
+  }
+
+  .quote-card {
+    width: calc(50% - 8px);
+    max-width: 175px;
+    animation: none;
+  }
+
+  .quote-card-1 { transform: rotate(-2.5deg); }
+  .quote-card-2 { transform: rotate(2deg); }
+  .quote-card-3 { transform: rotate(-1.5deg); }
+
+  .quote-card-1:hover,
+  .quote-card-2:hover,
+  .quote-card-3:hover {
+    transform: rotate(0deg) translateY(-3px);
+  }
+
+  .torn-paper {
+    padding: 20px 10px 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .washi-tape {
+    width: 52px;
+    height: 17px;
+    top: -9px;
+  }
+
+  .quote-text {
+    font-size: 1.04rem;
+  }
+
+  /* Bouquet sits gracefully beneath the cards */
+  .bouquet-column {
+    order: 3;
+    padding-top: 2px;
+  }
+
+  .bouquet-wrap {
+    width: min(220px, 58vw);
+  }
+
+  .botanical-tl,
+  .botanical-tr {
+    width: 115px;
+    opacity: 0.65;
+  }
+
+  .botanical-bl,
+  .botanical-br {
+    width: 98px;
+    opacity: 0.58;
+  }
+
+  /* Letter fits mobile width cleanly */
+  .letter-overlay {
+    padding: 12px;
+  }
+
+  .letter-dialog-wrap {
+    max-height: 92svh;
+  }
+
+  .letter-paper {
+    padding: 12px;
+    max-height: calc(92svh - 50px);
+  }
+
+  .letter-inner-frame {
+    inset: 10px;
+  }
+
+  .letter-corner {
+    width: 44px;
+    height: 44px;
+  }
+
+  .corner-tl { top: 12px; left: 12px; }
+  .corner-tr { top: 12px; right: 12px; }
+  .corner-bl { bottom: 12px; left: 12px; }
+  .corner-br { bottom: 12px; right: 12px; }
+
+  .letter-scroll {
+    padding: 24px 18px 26px;
+  }
+
+  .letter-heading {
+    font-size: 2rem;
+    margin-bottom: 18px;
+  }
+
+  .letter-body p {
+    font-size: 1.06rem;
+    line-height: 1.75;
+    margin-bottom: 1.15em;
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .quote-card,
+  .bouquet-wrap,
+  .floating-petal,
+  .vintage-star,
+  .envelope-hint,
+  .heading-text,
+  .heading-ornament {
+    animation: none !important;
+  }
+
+  .flip-card-inner {
+    transition-duration: 0.01ms !important;
+  }
+
+  .heading-text {
+    opacity: 1;
+    clip-path: none;
+  }
+}
+
+/* =====================================================================
+   EXISTING LETTER ADDITIONS: Sender sign-off & jump link to reminders
+   ===================================================================== */
+.letter-signoff {
+  margin-top: 26px;
+  padding-top: 12px;
+  text-align: right;
+}
+
+.signoff-line {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.06rem, 1.35vw, 1.18rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.signoff-name {
+  margin: 4px 0 0;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--burgundy);
+}
+
+.signoff-heart {
+  color: var(--dusty-pink);
+  font-size: 0.85em;
+}
+
+.letter-next-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.letter-next-btn {
+  border: 1px dashed rgba(130, 23, 45, 0.36);
+  background: rgba(255, 248, 236, 0.72);
+  color: var(--burgundy);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  padding: 7px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.letter-next-btn:hover {
+  background: rgba(233, 214, 185, 0.65);
+  transform: translateY(1px);
+}
+
+/* Scroll cue between first scrapbook page and reminders section */
+.scroll-cue-wrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 2px 16px 26px;
+}
+
+.scroll-cue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.84rem, 1vw, 0.94rem);
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.88;
+  text-shadow: 0 2px 8px rgba(42, 56, 74, 0.35);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.scroll-cue-link:hover {
+  opacity: 1;
+  transform: translateY(2px);
+}
+
+.scroll-cue-arrow {
+  display: inline-block;
+  animation: remArrowBounce 2.6s ease-in-out infinite;
+}
+
+@keyframes remArrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* =====================================================================
+   SECOND SCRAPBOOK SECTION: "A Few Little Reminders for You ♡"
+   (All classes strictly prefixed .rem-* to avoid conflicts)
+   ===================================================================== */
+/*
+From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/little-goat-24
+MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson)
+*/
+
+html {
+  scroll-behavior: smooth;
+}
+
+.reminders-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(36px, 6vh, 64px) clamp(18px, 4vw, 44px) clamp(64px, 9vh, 100px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Vintage scrapbook divider */
+.reminders-divider {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: clamp(22px, 4vh, 38px);
+}
+
+.rem-div-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 240, 217, 0.56), transparent);
+}
+
+.rem-div-sprig {
+  width: 84px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+/* Header block */
+.reminders-header {
+  text-align: center;
+  max-width: 680px;
+  margin-bottom: clamp(32px, 5vh, 52px);
+}
+
+.reminders-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+  line-height: 1.2;
+  color: var(--cream);
+  text-shadow:
+    0 2px 12px rgba(42, 58, 78, 0.4),
+    0 1px 0 rgba(73, 53, 47, 0.25);
+}
+
+.rem-heading-heart {
+  color: #F2C1CB;
+  font-weight: 400;
+}
+
+.reminders-subheading {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 1.5vw, 1.24rem);
+  letter-spacing: 0.03em;
+  color: var(--cream-soft);
+  text-shadow: 0 1px 6px rgba(42, 58, 78, 0.3);
+}
+
+.reminders-note {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.18rem, 1.65vw, 1.42rem);
+  color: var(--beige);
+  opacity: 0.94;
+}
+
+/* Flanking botanical sprigs */
+.rem-botanical {
+  position: absolute;
+  top: 120px;
+  width: clamp(72px, 9vw, 118px);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.rem-bot-left { left: -6px; }
+.rem-bot-right { right: -6px; }
+
+/* 3x2 grid of equal vintage flip cards */
+.rem-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 34px) clamp(20px, 2.6vw, 30px);
+  align-items: stretch;
+}
+
+/* Uiverse-adapted 3D flip card (0.8s, preserve-3d, backface-visibility: hidden) */
+.rem-flip-card {
+  position: relative;
+  width: 100%;
+  height: 256px;
+  perspective: 1000px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rem-flip-card:focus-visible .rem-flip-card-inner {
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px rgba(130, 23, 45, 0.58);
+  border-radius: 10px;
+}
+
+.rem-flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  border-radius: 10px;
+  box-shadow:
+    0 12px 24px rgba(42, 56, 74, 0.24),
+    0 3px 6px rgba(73, 53, 47, 0.16);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rem-flip-card:hover .rem-flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.rem-flip-card.is-flipped .rem-flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.rem-flip-card-front,
+.rem-flip-card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  padding: 12px;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Front: warm cream stationery paper */
+.rem-flip-card-front {
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(155deg, rgba(255, 252, 246, 0.72) 0%, rgba(233, 214, 185, 0.44) 100%),
+    url("assets/cream-paper.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(162, 134, 106, 0.42);
+  color: var(--burgundy);
+}
+
+/* Alternate soft parchment-beige front for scrapbook rhythm */
+.rem-front-tint {
+  background-color: var(--beige);
+  background-image:
+    linear-gradient(155deg, rgba(255, 246, 232, 0.72) 0%, rgba(217, 198, 174, 0.48) 100%),
+    url("assets/cream-paper.jpg");
+}
+
+/* Back: soft dusty-blue / cream vintage reverse */
+.rem-flip-card-back {
+  transform: rotateY(180deg);
+  background-color: #C7D5E4;
+  background-image:
+    linear-gradient(155deg, rgba(242, 247, 252, 0.56) 0%, rgba(130, 155, 184, 0.44) 100%),
+    url("assets/bg-paper.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(130, 23, 45, 0.24);
+  color: var(--ink);
+}
+
+.rem-back-cream {
+  background-color: var(--cream-soft);
+  background-image:
+    linear-gradient(155deg, rgba(255, 253, 248, 0.78) 0%, rgba(233, 214, 185, 0.46) 100%),
+    url("assets/cream-paper.jpg");
+  border: 1px solid rgba(130, 23, 45, 0.28);
+}
+
+.rem-card-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  border: 1px dashed rgba(130, 23, 45, 0.28);
+  padding: 20px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rem-card-frame-back {
+  border-style: solid;
+  border-color: rgba(130, 23, 45, 0.22);
+  padding: 18px 18px 14px;
+  gap: 8px;
+}
+
+.rem-category {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 500;
+}
+
+.rem-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.45vw, 1.32rem);
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: var(--burgundy);
+}
+
+.rem-sprig {
+  width: 72px;
+  height: 20px;
+}
+
+.rem-cue {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.rem-back-label {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  opacity: 0.78;
+}
+
+.rem-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  line-height: 1.54;
+  color: var(--ink);
+}
+
+.rem-back-mark {
+  font-size: 0.92rem;
+  color: var(--burgundy);
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+/* Gingham washi tape at the top of each reminder card */
+.rem-washi {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 68px;
+  height: 20px;
+  z-index: 6;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-2deg);
+  box-shadow: 0 2px 5px rgba(48, 42, 58, 0.2);
+  clip-path: polygon(
+    2% 0%, 98% 2%, 95% 24%, 100% 48%, 96% 72%, 100% 94%, 97% 100%,
+    3% 98%, 0% 76%, 4% 52%, 0% 26%, 4% 8%
+  );
+}
+
+.rem-washi-purple {
+  background-color: rgba(240, 232, 246, 0.86);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(147, 118, 174, 0.36) 0px, rgba(147, 118, 174, 0.36) 6px, transparent 6px, transparent 12px),
+    repeating-linear-gradient(0deg, rgba(147, 118, 174, 0.34) 0px, rgba(147, 118, 174, 0.34) 6px, transparent 6px, transparent 12px);
+}
+
+.rem-washi-pink {
+  transform: translateX(-50%) rotate(2.5deg);
+  background-color: rgba(250, 236, 239, 0.86);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(217, 141, 156, 0.42) 0px, rgba(217, 141, 156, 0.42) 6px, transparent 6px, transparent 12px),
+    repeating-linear-gradient(0deg, rgba(217, 141, 156, 0.36) 0px, rgba(217, 141, 156, 0.36) 6px, transparent 6px, transparent 12px);
+}
+
+.rem-washi-sage {
+  transform: translateX(-50%) rotate(-1.5deg);
+  background-color: rgba(240, 244, 234, 0.86);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(135, 150, 106, 0.4) 0px, rgba(135, 150, 106, 0.4) 6px, transparent 6px, transparent 12px),
+    repeating-linear-gradient(0deg, rgba(135, 150, 106, 0.34) 0px, rgba(135, 150, 106, 0.34) 6px, transparent 6px, transparent 12px);
+}
+
+.rem-washi-blue {
+  transform: translateX(-50%) rotate(2deg);
+  background-color: rgba(232, 239, 248, 0.86);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(130, 155, 184, 0.42) 0px, rgba(130, 155, 184, 0.42) 6px, transparent 6px, transparent 12px),
+    repeating-linear-gradient(0deg, rgba(130, 155, 184, 0.36) 0px, rgba(130, 155, 184, 0.36) 6px, transparent 6px, transparent 12px);
+}
+
+/* Bottom friendship touch note */
+.rem-final-note {
+  position: relative;
+  width: min(600px, 100%);
+  margin-top: clamp(44px, 7vh, 68px);
+  padding: 12px;
+  border-radius: 10px;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(155deg, rgba(255, 252, 246, 0.78) 0%, rgba(233, 214, 185, 0.44) 100%),
+    url("assets/cream-paper.jpg");
+  background-size: cover;
+  box-shadow:
+    0 16px 32px rgba(42, 56, 74, 0.26),
+    0 4px 10px rgba(73, 53, 47, 0.14);
+  transform: rotate(-0.8deg);
+}
+
+.rem-final-tape {
+  width: 78px;
+}
+
+.rem-final-inner {
+  border-radius: 6px;
+  border: 1px dashed rgba(130, 23, 45, 0.28);
+  padding: clamp(24px, 4vw, 34px) clamp(22px, 4.5vw, 40px);
+  text-align: center;
+}
+
+.rem-final-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  color: var(--burgundy);
+}
+
+.rem-final-body {
+  margin: 0 auto 18px;
+  max-width: 480px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.06rem, 1.35vw, 1.2rem);
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.rem-final-sign {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.04rem, 1.25vw, 1.14rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.rem-final-sign span {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  color: var(--burgundy);
+}
+
+/* Scroll reveal animation (plays once via IntersectionObserver) */
+.rem-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.72s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.rem-reveal.rem-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rem-final-note.rem-reveal.rem-visible {
+  transform: translateY(0) rotate(-0.8deg);
+}
+
+/* Responsive grid for reminders section */
+@media (max-width: 980px) {
+  .rem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rem-botanical {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .rem-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .rem-flip-card {
+    height: 236px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .rem-final-note {
+    transform: none;
+  }
+
+  .rem-final-note.rem-reveal.rem-visible {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rem-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .rem-flip-card-inner {
+    transition-duration: 0.01ms !important;
+  }
+
+  .scroll-cue-arrow {
+    animation: none !important;
+  }
+}
